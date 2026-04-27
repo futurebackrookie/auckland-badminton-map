@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏸 奥克兰羽毛球场馆地图 | Auckland Badminton Venues</title>
+
+<!--
+    用 Leaflet.js 显示地图 (免费、不需要 API key)
+    用 OpenStreetMap 的免费地图瓦片
+    所有数据从 badminton.json 加载
+-->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #0f1424;
+    color: #e8ecf3;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ─── 顶部标题栏 ─── */
+  header {
+    background: linear-gradient(135deg, #1a2348 0%, #2a3568 100%);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #2a3458;
+    z-index: 100;
+    position: relative;
+  }
+  header h1 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  header h1 .emoji { margin-right: 8px; }
+  header .subtitle {
+    font-size: 13px;
+    color: #8a93a8;
+    margin-top: 2px;
+  }
+  header .count {
+    background: #ffd454;
+    color: #1a1a1a;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* ─── 主体: 左边列表 + 右边地图 ─── */
+  main {
+    display: flex;
+    height: calc(100vh - 75px);
+  }
+
+  /* ─── 左边场馆列表 ─── */
+  #sidebar {
+    width: 380px;
+    background: #161b30;
+    overflow-y: auto;
+    border-right: 1px solid #2a3458;
+  }
+  #search-box {
+    padding: 14px;
+    background: #1a2040;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #2a3458;
+  }
+  #search-box input {
+    width: 100%;
+    padding: 10px 14px;
+    background: #0f1424;
+    border: 1px solid #2a3458;
+    border-radius: 8px;
+    color: #e8ecf3;
+    font-size: 14px;
+    outline: none;
+  }
+  #search-box input:focus {
+    border-color: #ffd454;
+  }
+  .area-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .area-chip {
+    padding: 4px 10px;
+    background: #0f1424;
+    border: 1px solid #2a3458;
+    border-radius: 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .area-chip.active {
+    background: #ffd454;
+    color: #1a1a1a;
+    border-color: #ffd454;
+    font-weight: 600;
+  }
+
+  .venue-card {
+    padding: 14px 18px;
+    border-bottom: 1px solid #1f2540;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .venue-card:hover { background: #1a2040; }
+  .venue-card.selected {
+    background: #233063;
+    border-left: 3px solid #ffd454;
+  }
+  .venue-name {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: #ffd454;
+  }
+  .venue-area {
+    display: inline-block;
+    font-size: 11px;
+    background: #2a3458;
+    color: #aab2c8;
+    padding: 2px 7px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+  .venue-address {
+    font-size: 12px;
+    color: #8a93a8;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .venue-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .venue-link {
+    font-size: 11px;
+    color: #79c5ff;
+    text-decoration: none;
+    padding: 3px 8px;
+    background: #1a2040;
+    border-radius: 6px;
+    border: 1px solid #2a3458;
+  }
+  .venue-link:hover {
+    border-color: #79c5ff;
+    background: #233063;
+  }
+
+  /* ─── 右边地图 ─── */
+  #map {
+    flex: 1;
+    background: #0a0e1a;
+  }
+
+  /* ─── 弹窗样式 ─── */
+  .leaflet-popup-content-wrapper {
+    background: #1a2040 !important;
+    color: #e8ecf3 !important;
+    border: 1px solid #2a3458;
+    border-radius: 8px;
+  }
+  .leaflet-popup-tip { background: #1a2040 !important; }
+  .leaflet-popup-content {
+    margin: 14px 18px !important;
+    line-height: 1.5;
+  }
+  .popup-title {
+    font-weight: 700;
+    color: #ffd454;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .popup-info { font-size: 12px; color: #aab2c8; margin: 3px 0; }
+  .popup-info a {
+    color: #79c5ff;
+    text-decoration: none;
+  }
+  .popup-info a:hover { text-decoration: underline; }
+  .popup-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .popup-btn {
+    background: #ffd454;
+    color: #1a1a1a;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .popup-btn.secondary {
+    background: #2a3458;
+    color: #e8ecf3;
+  }
+
+  /* ─── 自定义地图标记 ─── */
+  .custom-marker {
+    background: #ffd454;
+    border: 3px solid #1a2040;
+    border-radius: 50%;
+    width: 32px !important;
+    height: 32px !important;
+    text-align: center;
+    line-height: 26px;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .custom-marker.selected {
+    background: #ff7e5f;
+    transform: scale(1.3);
+    z-index: 1000 !important;
+  }
+
+  /* ─── 加载状态 ─── */
+  #loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: #8a93a8;
+  }
+
+  /* ─── 移动端适配 ─── */
+  @media (max-width: 768px) {
+    header { padding: 12px 16px; }
+    header h1 { font-size: 16px; }
+    header .subtitle { display: none; }
+    main { flex-direction: column; }
+    #sidebar {
+      width: 100%;
+      height: 45%;
+      border-right: none;
+      border-bottom: 1px solid #2a3458;
+    }
+    #map { height: 55%; }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h1><span class="emoji">🏸</span>奥克兰羽毛球场馆</h1>
+    <div class="subtitle">Auckland Badminton Venues · 数据来源: 公开信息整理</div>
+  </div>
+  <div class="count" id="venue-count">— 个场馆</div>
+</header>
+
+<main>
+
+  <aside id="sidebar">
+    <div id="search-box">
+      <input type="text" id="search" placeholder="🔍 搜索场馆名或地址..." />
+      <div class="area-filters" id="filters">
+        <span class="area-chip active" data-area="all">全部</span>
+        <span class="area-chip" data-area="Central">市中心</span>
+        <span class="area-chip" data-area="North">北岸</span>
+        <span class="area-chip" data-area="North Shore">North Shore</span>
+        <span class="area-chip" data-area="South">南区</span>
+        <span class="area-chip" data-area="East">东区</span>
+        <span class="area-chip" data-area="West">西区</span>
+        <span class="area-chip" data-area="South-East">东南</span>
+      </div>
+    </div>
+    <div id="venue-list">
+      <div id="loading">正在加载场馆数据...</div>
+    </div>
+  </aside>
+
+  <div id="map"></div>
+
+</main>
+
+<script>
+// ════════════════════════════════════════════════
+// 主程序
+// ════════════════════════════════════════════════
+
+const AUCKLAND_CENTER = [-36.85, 174.80];
+
+// 初始化地图
+const map = L.map('map', {
+  zoomControl: true,
+  attributionControl: true,
+}).setView(AUCKLAND_CENTER, 11);
+
+// 用 OpenStreetMap 的暗色风格地图瓦片 (免费)
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  attribution: '© OpenStreetMap contributors © CARTO',
+  maxZoom: 19,
+}).addTo(map);
+
+let allVenues = [];
+let markers = {};
+let currentFilter = 'all';
+let currentSearch = '';
+let selectedId = null;
+
+// ─── 加载场馆数据 ───
+fetch('badminton.json')
+  .then(r => {
+    if (!r.ok) throw new Error('加载 badminton.json 失败');
+    return r.json();
+  })
+  .then(data => {
+    allVenues = data;
+    document.getElementById('venue-count').textContent = `${data.length} 个场馆`;
+    renderMarkers();
+    renderList();
+  })
+  .catch(err => {
+    document.getElementById('venue-list').innerHTML =
+      `<div id="loading" style="color:#ff7e5f;">
+        ❌ 无法加载 badminton.json<br>
+        <small>${err.message}</small><br><br>
+        <small>请确保 badminton.json 与本网页放在同一个文件夹</small>
+      </div>`;
+  });
+
+// ─── 在地图上画标记 ───
+function renderMarkers() {
+  allVenues.forEach((v, idx) => {
+    const icon = L.divIcon({
+      className: 'custom-marker',
+      html: '🏸',
+      iconSize: [32, 32],
+      iconAnchor: [16, 16],
+    });
+    const marker = L.marker([v.lat, v.lon], { icon }).addTo(map);
+    marker.bindPopup(makePopup(v));
+    marker.on('click', () => selectVenue(v.id));
+    markers[v.id] = marker;
+  });
+}
+
+// ─── 弹窗 HTML ───
+function makePopup(v) {
+  let html = `<div class="popup-title">${v.name}</div>`;
+  if (v.area) html += `<div class="popup-info">📍 ${v.area}区</div>`;
+  if (v.address) html += `<div class="popup-info">${v.address}</div>`;
+  if (v.description) html += `<div class="popup-info" style="margin-top:6px;">${v.description}</div>`;
+
+  html += `<div class="popup-actions">`;
+  if (v.website) {
+    html += `<a class="popup-btn" href="${v.website}" target="_blank">🌐 官网</a>`;
+  }
+  html += `<a class="popup-btn secondary"
+    href="https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lon}"
+    target="_blank">🗺️ 导航</a>`;
+  if (v.phone) {
+    html += `<a class="popup-btn secondary" href="tel:${v.phone}">📞 致电</a>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+// ─── 渲染左侧列表 ───
+function renderList() {
+  const filtered = allVenues.filter(v => {
+    if (currentFilter !== 'all' && v.area !== currentFilter) return false;
+    if (currentSearch) {
+      const q = currentSearch.toLowerCase();
+      return (v.name + v.address + (v.description || ''))
+              .toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  const container = document.getElementById('venue-list');
+  if (filtered.length === 0) {
+    container.innerHTML = `<div id="loading">没有匹配的场馆 😢</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(v => `
+    <div class="venue-card ${v.id === selectedId ? 'selected' : ''}"
+         data-id="${v.id}"
+         onclick="selectVenue('${v.id}')">
+      <div class="venue-name">${v.name}</div>
+      ${v.area ? `<span class="venue-area">${v.area}</span>` : ''}
+      <div class="venue-address">${v.address || '地址未提供'}</div>
+      <div class="venue-links">
+        ${v.website ? `<a class="venue-link" href="${v.website}" target="_blank" onclick="event.stopPropagation()">🌐 官网</a>` : ''}
+        <a class="venue-link"
+           href="https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lon}"
+           target="_blank" onclick="event.stopPropagation()">🗺️ 导航</a>
+        ${v.phone ? `<a class="venue-link" href="tel:${v.phone}" onclick="event.stopPropagation()">📞 ${v.phone}</a>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── 选中一个场馆 ───
+function selectVenue(id) {
+  selectedId = id;
+  const v = allVenues.find(x => x.id === id);
+  if (!v) return;
+
+  // 高亮地图标记
+  Object.entries(markers).forEach(([mid, m]) => {
+    const el = m.getElement();
+    if (el) el.classList.toggle('selected', mid === id);
+  });
+
+  // 平移地图到这个场馆
+  map.flyTo([v.lat, v.lon], 14, { duration: 0.6 });
+  markers[id].openPopup();
+
+  renderList();
+
+  // 滚动列表到选中项
+  setTimeout(() => {
+    const el = document.querySelector(`.venue-card[data-id="${id}"]`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 100);
+}
+window.selectVenue = selectVenue; // 让 onclick 能找到
+
+// ─── 搜索框 ───
+document.getElementById('search').addEventListener('input', (e) => {
+  currentSearch = e.target.value;
+  renderList();
+});
+
+// ─── 区域筛选 ───
+document.querySelectorAll('.area-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.area-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    currentFilter = chip.dataset.area;
+    renderList();
+  });
+});
+</script>
+
+</body>
+</html>
