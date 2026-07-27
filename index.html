@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏸 奥克兰羽毛球场馆地图 | Auckland Badminton Venues</title>
+<meta name="description" content="新西兰全国羽毛球场馆地图,涵盖奥克兰、惠灵顿、基督城等主要城市,可搜索场馆、按城市筛选、查找离你最近的球馆。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏸</text></svg>">
+<title>🏸 新西兰羽毛球场馆地图 | NZ Badminton Venues</title>
 
 <!--
     用 Leaflet.js 显示地图 (免费、不需要 API key)
@@ -52,6 +54,14 @@
     border-radius: 20px;
     font-weight: 700;
     font-size: 14px;
+    text-align: right;
+    line-height: 1.3;
+  }
+  header .count small {
+    display: block;
+    font-weight: 600;
+    font-size: 10px;
+    opacity: 0.75;
   }
 
   /* ─── 主体: 左边列表 + 右边地图 ─── */
@@ -66,6 +76,7 @@
     background: #161b30;
     overflow-y: auto;
     border-right: 1px solid #2a3458;
+    flex-shrink: 0;
   }
   #search-box {
     padding: 14px;
@@ -75,8 +86,13 @@
     z-index: 10;
     border-bottom: 1px solid #2a3458;
   }
+  .search-row {
+    display: flex;
+    gap: 8px;
+  }
   #search-box input {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     padding: 10px 14px;
     background: #0f1424;
     border: 1px solid #2a3458;
@@ -88,13 +104,31 @@
   #search-box input:focus {
     border-color: #ffd454;
   }
-  .area-filters {
+  #near-me-btn {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    background: #0f1424;
+    border: 1px solid #2a3458;
+    border-radius: 8px;
+    color: #e8ecf3;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #near-me-btn:hover { border-color: #79c5ff; }
+  #near-me-btn.active {
+    background: #79c5ff;
+    color: #0f1424;
+    border-color: #79c5ff;
+    font-weight: 600;
+  }
+  .city-filters {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 10px;
   }
-  .area-chip {
+  .city-chip {
     padding: 4px 10px;
     background: #0f1424;
     border: 1px solid #2a3458;
@@ -102,12 +136,25 @@
     font-size: 12px;
     cursor: pointer;
     transition: all 0.15s;
+    user-select: none;
   }
-  .area-chip.active {
+  .city-chip b {
+    font-weight: 600;
+    opacity: 0.6;
+    margin-left: 2px;
+  }
+  .city-chip.active {
     background: #ffd454;
     color: #1a1a1a;
     border-color: #ffd454;
     font-weight: 600;
+  }
+  .city-chip.active b { opacity: 0.7; }
+  .data-note {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #6b7390;
+    line-height: 1.4;
   }
 
   .venue-card {
@@ -127,14 +174,34 @@
     margin-bottom: 4px;
     color: #ffd454;
   }
-  .venue-area {
+  .venue-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .venue-city {
     display: inline-block;
     font-size: 11px;
     background: #2a3458;
     color: #aab2c8;
     padding: 2px 7px;
     border-radius: 8px;
-    margin-bottom: 6px;
+  }
+  .venue-area {
+    display: inline-block;
+    font-size: 11px;
+    color: #6b7390;
+  }
+  .venue-dist {
+    display: inline-block;
+    font-size: 11px;
+    background: #143a4a;
+    color: #79c5ff;
+    padding: 2px 7px;
+    border-radius: 8px;
+    font-weight: 600;
   }
   .venue-address {
     font-size: 12px;
@@ -228,6 +295,14 @@
     transform: scale(1.3);
     z-index: 1000 !important;
   }
+  .user-marker {
+    background: #79c5ff;
+    border: 3px solid #0f1424;
+    border-radius: 50%;
+    width: 18px !important;
+    height: 18px !important;
+    box-shadow: 0 0 0 6px rgba(121,197,255,0.25);
+  }
 
   /* ─── 加载状态 ─── */
   #loading {
@@ -257,8 +332,8 @@
 
 <header>
   <div>
-    <h1><span class="emoji">🏸</span>奥克兰羽毛球场馆</h1>
-    <div class="subtitle">Auckland Badminton Venues · 数据来源: 公开信息整理</div>
+    <h1><span class="emoji">🏸</span>新西兰羽毛球场馆</h1>
+    <div class="subtitle">NZ Badminton Venues · 数据来源: OpenStreetMap + 官方/俱乐部网站整理</div>
   </div>
   <div class="count" id="venue-count">— 个场馆</div>
 </header>
@@ -267,17 +342,14 @@
 
   <aside id="sidebar">
     <div id="search-box">
-      <input type="text" id="search" placeholder="🔍 搜索场馆名或地址..." />
-      <div class="area-filters" id="filters">
-        <span class="area-chip active" data-area="all">全部</span>
-        <span class="area-chip" data-area="Central">市中心</span>
-        <span class="area-chip" data-area="North">北岸</span>
-        <span class="area-chip" data-area="North Shore">North Shore</span>
-        <span class="area-chip" data-area="South">南区</span>
-        <span class="area-chip" data-area="East">东区</span>
-        <span class="area-chip" data-area="West">西区</span>
-        <span class="area-chip" data-area="South-East">东南</span>
+      <div class="search-row">
+        <input type="text" id="search" placeholder="🔍 搜索场馆名、地址或城市..." />
+        <button id="near-me-btn" type="button">📍 附近场馆</button>
       </div>
+      <div class="city-filters" id="filters">
+        <span class="city-chip active" data-city="all">全部</span>
+      </div>
+      <div class="data-note">💡 奥克兰地区数据经人工核实;其他城市数据主要来自 OpenStreetMap 社区标注,可能不完整或过时,发现问题欢迎自行核实后使用。</div>
     </div>
     <div id="venue-list">
       <div id="loading">正在加载场馆数据...</div>
@@ -293,13 +365,15 @@
 // 主程序
 // ════════════════════════════════════════════════
 
-const AUCKLAND_CENTER = [-36.85, 174.80];
+// 新西兰整体大致中心 (南北岛之间),作为数据加载失败时的地图后备视图
+const NZ_FALLBACK_CENTER = [-41.2, 173.0];
+const NZ_FALLBACK_ZOOM = 5;
 
 // 初始化地图
 const map = L.map('map', {
   zoomControl: true,
   attributionControl: true,
-}).setView(AUCKLAND_CENTER, 11);
+}).setView(NZ_FALLBACK_CENTER, NZ_FALLBACK_ZOOM);
 
 // 用 OpenStreetMap 的暗色风格地图瓦片 (免费)
 L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
@@ -309,9 +383,37 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
 
 let allVenues = [];
 let markers = {};
-let currentFilter = 'all';
+let currentCity = 'all';
 let currentSearch = '';
 let selectedId = null;
+let userLoc = null;
+let userMarker = null;
+
+// ─── 转义 HTML,防止场馆数据(部分来自可被任何人编辑的 OSM)里混入恶意标签 ───
+function esc(s) {
+  if (s === null || s === undefined) return '';
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+// 只允许 http(s) 链接、只允许看起来像电话号码的字符串,避免 javascript: 等恶意链接
+function safeHref(url) {
+  return /^https?:\/\//i.test(url || '') ? url : null;
+}
+function safeTel(phone) {
+  return /^[0-9+()\-.\s]{5,20}$/.test(phone || '') ? phone : null;
+}
+
+// ─── 两点间距离 (公里),用于"附近场馆" ───
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const r = 6371;
+  const toRad = d => d * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 +
+            Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * r * Math.asin(Math.sqrt(a));
+}
 
 // ─── 加载场馆数据 ───
 fetch('badminton.json')
@@ -321,18 +423,29 @@ fetch('badminton.json')
   })
   .then(data => {
     allVenues = data;
-    document.getElementById('venue-count').textContent = `${data.length} 个场馆`;
+    const cityCount = new Set(data.map(v => v.city).filter(Boolean)).size;
+    document.getElementById('venue-count').innerHTML =
+      `${data.length} 个场馆<small>${cityCount} 个城市</small>`;
     renderMarkers();
+    buildCityChips();
     renderList();
+    fitToVenues();
   })
   .catch(err => {
     document.getElementById('venue-list').innerHTML =
       `<div id="loading" style="color:#ff7e5f;">
         ❌ 无法加载 badminton.json<br>
-        <small>${err.message}</small><br><br>
+        <small>${esc(err.message)}</small><br><br>
         <small>请确保 badminton.json 与本网页放在同一个文件夹</small>
       </div>`;
   });
+
+// ─── 让地图自动缩放到刚好容纳所有场馆 (新西兰狭长,不能只用固定中心点) ───
+function fitToVenues() {
+  if (allVenues.length === 0) return;
+  const bounds = L.latLngBounds(allVenues.map(v => [v.lat, v.lon]));
+  map.fitBounds(bounds, { padding: [30, 30] });
+}
 
 // ─── 在地图上画标记 ───
 function renderMarkers() {
@@ -352,36 +465,68 @@ function renderMarkers() {
 
 // ─── 弹窗 HTML ───
 function makePopup(v) {
-  let html = `<div class="popup-title">${v.name}</div>`;
-  if (v.area) html += `<div class="popup-info">📍 ${v.area}区</div>`;
-  if (v.address) html += `<div class="popup-info">${v.address}</div>`;
-  if (v.description) html += `<div class="popup-info" style="margin-top:6px;">${v.description}</div>`;
+  let html = `<div class="popup-title">${esc(v.name)}</div>`;
+  const place = [v.city, v.area].filter(Boolean).join(' · ');
+  if (place) html += `<div class="popup-info">📍 ${esc(place)}</div>`;
+  if (v.address) html += `<div class="popup-info">${esc(v.address)}</div>`;
+  if (v.description) html += `<div class="popup-info" style="margin-top:6px;">${esc(v.description)}</div>`;
 
   html += `<div class="popup-actions">`;
-  if (v.website) {
-    html += `<a class="popup-btn" href="${v.website}" target="_blank">🌐 官网</a>`;
+  const website = safeHref(v.website);
+  if (website) {
+    html += `<a class="popup-btn" href="${esc(website)}" target="_blank" rel="noopener">🌐 官网</a>`;
   }
   html += `<a class="popup-btn secondary"
     href="https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lon}"
-    target="_blank">🗺️ 导航</a>`;
-  if (v.phone) {
-    html += `<a class="popup-btn secondary" href="tel:${v.phone}">📞 致电</a>`;
+    target="_blank" rel="noopener">🗺️ 导航</a>`;
+  const tel = safeTel(v.phone);
+  if (tel) {
+    html += `<a class="popup-btn secondary" href="tel:${esc(tel)}">📞 致电</a>`;
   }
   html += `</div>`;
   return html;
 }
 
+// ─── 生成城市筛选按钮 (根据实际数据自动生成,而不是写死奥克兰的分区) ───
+function buildCityChips() {
+  const counts = {};
+  allVenues.forEach(v => {
+    const c = v.city || '其他';
+    counts[c] = (counts[c] || 0) + 1;
+  });
+  const cities = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+
+  const container = document.getElementById('filters');
+  container.innerHTML =
+    `<span class="city-chip active" data-city="all">全部<b>${allVenues.length}</b></span>` +
+    cities.map(c => `<span class="city-chip" data-city="${esc(c)}">${esc(c)}<b>${counts[c]}</b></span>`).join('');
+
+  container.querySelectorAll('.city-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      container.querySelectorAll('.city-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentCity = chip.dataset.city;
+      renderList();
+    });
+  });
+}
+
 // ─── 渲染左侧列表 ───
 function renderList() {
-  const filtered = allVenues.filter(v => {
-    if (currentFilter !== 'all' && v.area !== currentFilter) return false;
+  let filtered = allVenues.filter(v => {
+    if (currentCity !== 'all' && (v.city || '其他') !== currentCity) return false;
     if (currentSearch) {
       const q = currentSearch.toLowerCase();
-      return (v.name + v.address + (v.description || ''))
-              .toLowerCase().includes(q);
+      const haystack = [v.name, v.address, v.description, v.city, v.area].filter(Boolean).join(' ');
+      return haystack.toLowerCase().includes(q);
     }
     return true;
   });
+
+  if (userLoc) {
+    filtered.forEach(v => { v._dist = haversineKm(userLoc.lat, userLoc.lon, v.lat, v.lon); });
+    filtered = filtered.slice().sort((a, b) => a._dist - b._dist);
+  }
 
   const container = document.getElementById('venue-list');
   if (filtered.length === 0) {
@@ -391,17 +536,21 @@ function renderList() {
 
   container.innerHTML = filtered.map(v => `
     <div class="venue-card ${v.id === selectedId ? 'selected' : ''}"
-         data-id="${v.id}"
-         onclick="selectVenue('${v.id}')">
-      <div class="venue-name">${v.name}</div>
-      ${v.area ? `<span class="venue-area">${v.area}</span>` : ''}
-      <div class="venue-address">${v.address || '地址未提供'}</div>
+         data-id="${esc(v.id)}"
+         onclick="selectVenue('${esc(v.id)}')">
+      <div class="venue-name">${esc(v.name)}</div>
+      <div class="venue-badges">
+        ${v.city ? `<span class="venue-city">${esc(v.city)}</span>` : ''}
+        ${v.area ? `<span class="venue-area">${esc(v.area)}</span>` : ''}
+        ${v._dist !== undefined ? `<span class="venue-dist">${v._dist.toFixed(1)} km</span>` : ''}
+      </div>
+      <div class="venue-address">${esc(v.address) || '地址未提供'}</div>
       <div class="venue-links">
-        ${v.website ? `<a class="venue-link" href="${v.website}" target="_blank" onclick="event.stopPropagation()">🌐 官网</a>` : ''}
+        ${safeHref(v.website) ? `<a class="venue-link" href="${esc(v.website)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🌐 官网</a>` : ''}
         <a class="venue-link"
            href="https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lon}"
-           target="_blank" onclick="event.stopPropagation()">🗺️ 导航</a>
-        ${v.phone ? `<a class="venue-link" href="tel:${v.phone}" onclick="event.stopPropagation()">📞 ${v.phone}</a>` : ''}
+           target="_blank" rel="noopener" onclick="event.stopPropagation()">🗺️ 导航</a>
+        ${safeTel(v.phone) ? `<a class="venue-link" href="tel:${esc(v.phone)}" onclick="event.stopPropagation()">📞 ${esc(v.phone)}</a>` : ''}
       </div>
     </div>
   `).join('');
@@ -439,14 +588,44 @@ document.getElementById('search').addEventListener('input', (e) => {
   renderList();
 });
 
-// ─── 区域筛选 ───
-document.querySelectorAll('.area-chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('.area-chip').forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    currentFilter = chip.dataset.area;
+// ─── 附近场馆 (定位) ───
+document.getElementById('near-me-btn').addEventListener('click', () => {
+  const btn = document.getElementById('near-me-btn');
+
+  if (userLoc) {
+    // 再点一次 = 取消定位
+    userLoc = null;
+    btn.classList.remove('active');
+    btn.textContent = '📍 附近场馆';
+    if (userMarker) { map.removeLayer(userMarker); userMarker = null; }
     renderList();
-  });
+    return;
+  }
+
+  if (!navigator.geolocation) {
+    alert('你的浏览器不支持定位功能');
+    return;
+  }
+
+  btn.textContent = '📍 定位中...';
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      userLoc = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      btn.classList.add('active');
+      btn.textContent = '📍 已定位 (点击取消)';
+
+      const icon = L.divIcon({ className: 'user-marker', iconSize: [18, 18], iconAnchor: [9, 9] });
+      userMarker = L.marker([userLoc.lat, userLoc.lon], { icon }).addTo(map);
+
+      renderList();
+      map.flyTo([userLoc.lat, userLoc.lon], 11, { duration: 0.6 });
+    },
+    err => {
+      alert('无法获取你的位置: ' + err.message);
+      btn.textContent = '📍 附近场馆';
+    },
+    { timeout: 10000 }
+  );
 });
 </script>
 

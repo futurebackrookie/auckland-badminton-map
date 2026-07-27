@@ -8,6 +8,7 @@
     "phone": "",
     "website": "https://www.aklbadminton.com/",
     "description": "12 courts. Hosts local, national, and international events. Coaching academies, holiday programs, casual hire. Cafe, bar, and Pro Shop.",
+    "city": "Auckland",
     "area": "Central"
   },
   {
@@ -16,9 +17,46 @@
     "lat": -36.7740,
     "lon": 174.7480,
     "address": "47 Bond Crescent, Forrest Hill, North Shore, Auckland",
-    "phone": "",
+    "phone": "+64 9 410 6941",
     "website": "https://www.bnh.org.nz/",
     "description": "11 international-standard courts. Open 6am-11pm daily including public holidays. Court 12 Cafe and Bar, Pro Shop.",
+    "city": "Auckland",
+    "area": "North Shore"
+  },
+  {
+    "id": "bnh-albany",
+    "name": "Active Badminton Centre (Badminton North Harbour - Albany)",
+    "lat": -36.7330,
+    "lon": 174.7135,
+    "address": "20 Corinthian Drive, Albany, Auckland 0632",
+    "phone": "+64 9 410 6941",
+    "website": "https://www.bnh.org.nz/",
+    "description": "Badminton North Harbour's second venue, opened late 2024 replacing an earlier Apollo Drive facility. Home to Albany Badminton Club (Wed & Sat 7-10pm) and East Coast Bays Club (Tue, juniors 5-7pm / seniors 7-10pm).",
+    "city": "Auckland",
+    "area": "North Shore"
+  },
+  {
+    "id": "grammar-badminton-takapuna",
+    "name": "Grammar Badminton Club",
+    "lat": -36.8041,
+    "lon": 174.7920,
+    "address": "Takapuna Grammar School Sports Hall, Winscombe Street, Takapuna, Auckland",
+    "phone": "",
+    "website": "",
+    "description": "Monday nights 7:30-10:00pm, casual $10. Details compiled from third-party directories (primary club site blocked automated access) - please confirm current hours before visiting.",
+    "city": "Auckland",
+    "area": "North Shore"
+  },
+  {
+    "id": "north-shore-community-badminton",
+    "name": "North Shore Community Badminton",
+    "lat": -36.7940,
+    "lon": 174.7488,
+    "address": "5A Akoranga Drive, Northcote, Auckland",
+    "phone": "+64 22 160 7175",
+    "website": "",
+    "description": "Friday nights 6:00-9:00pm, for adult beginner/intermediate players. Details compiled from third-party directories - please confirm current hours before visiting.",
+    "city": "Auckland",
     "area": "North Shore"
   },
   {
@@ -27,9 +65,10 @@
     "lat": -36.9080,
     "lon": 174.9020,
     "address": "73 Bells Road, Pakuranga, Auckland",
-    "phone": "",
+    "phone": "+64 21 195 6285",
     "website": "https://lloydelsmorebadminton.co.nz/",
     "description": "11 full-size international standard courts. Custom wooden flooring, training school, pro-shop/cafe, online court bookings.",
+    "city": "Auckland",
     "area": "East"
   },
   {
@@ -41,6 +80,7 @@
     "phone": "",
     "website": "https://badmintonnz.co.nz/",
     "description": "Junior and senior clubs. Member rates ~30% lower than casual. Coaching for all ages.",
+    "city": "Auckland",
     "area": "South-East"
   },
   {
@@ -52,6 +92,7 @@
     "phone": "",
     "website": "https://www.aucklandcouncil.govt.nz/parks-recreation/recreation-facilities/Pages/mount-albert-recreation-centre.aspx",
     "description": "Recreation centre hosting club sessions Tuesdays, Sundays and others.",
+    "city": "Auckland",
     "area": "Central"
   },
   {
@@ -63,6 +104,7 @@
     "phone": "",
     "website": "http://www.crbad.co.nz/",
     "description": "Purpose-built hall with 5 courts. Senior club Thursday & Sunday nights. Visitors welcome on Sundays.",
+    "city": "Auckland",
     "area": "Central"
   },
   {
@@ -74,6 +116,7 @@
     "phone": "",
     "website": "https://www.recreation.auckland.ac.nz/",
     "description": "University rec centre with badminton court hire. Used by several Auckland clubs.",
+    "city": "Auckland",
     "area": "Central"
   },
   {
@@ -85,6 +128,7 @@
     "phone": "",
     "website": "https://balmoralbadminton.co.nz/",
     "description": "Sunday social sessions for all levels. Visitors welcome (no registration needed).",
+    "city": "Auckland",
     "area": "Central"
   },
   {
@@ -96,6 +140,7 @@
     "phone": "",
     "website": "https://www.sporty.co.nz/ebc",
     "description": "Family-friendly social club, members 16+.",
+    "city": "Auckland",
     "area": "Central"
   },
   {
@@ -107,6 +152,7 @@
     "phone": "",
     "website": "https://www.countiesbadminton.co.nz/",
     "description": "Not-for-profit, services Papatoetoe/Maraetai/Pukekohe/Waiuku. 6 courts for hire. Junior squad programmes for under-19s.",
+    "city": "Auckland",
     "area": "South"
   },
   {
@@ -118,6 +164,7 @@
     "phone": "",
     "website": "https://otahuhubadmintonclub.wordpress.com/",
     "description": "Friendly not-for-profit club run by community volunteers. Competitive and social play. Junior club for ages 7-17.",
+    "city": "Auckland",
     "area": "South"
   },
   {
@@ -129,6 +176,7 @@
     "phone": "",
     "website": "",
     "description": "12 playing courts available for casual hire. Home to the Henderson Junior Badminton Club.",
+    "city": "Auckland",
     "area": "West"
   },
   {
@@ -140,6 +188,7 @@
     "phone": "",
     "website": "",
     "description": "World-class facility in the heart of Orewa. Casual court bookings or club nights.",
+    "city": "Auckland",
     "area": "North"
   },
   {
@@ -151,17 +200,271 @@
     "phone": "",
     "website": "",
     "description": "West Auckland badminton club.",
+    "city": "Auckland",
     "area": "West"
   },
   {
     "id": "mahurangi",
     "name": "Mahurangi East Badminton (Mahurangi Community Centre)",
-    "lat": -36.4360,
-    "lon": 174.7350,
+    "lat": -36.4212,
+    "lon": 174.7229,
     "address": "Hamatana Road, Snells Beach, Mahurangi",
     "phone": "",
     "website": "",
     "description": "Junior badminton club in Mahurangi.",
+    "city": "Auckland",
     "area": "North"
+  },
+  {
+    "id": "titirangi-badminton",
+    "name": "Titirangi Badminton Club",
+    "lat": -36.9254,
+    "lon": 174.6450,
+    "address": "Withers Road, Konini, Glen Eden, Waitakere Ranges, Auckland",
+    "phone": "",
+    "website": "",
+    "description": "West Auckland badminton club. Details sourced from OpenStreetMap - please verify club nights before visiting.",
+    "city": "Auckland",
+    "area": "West"
+  },
+  {
+    "id": "howick-leisure-centre",
+    "name": "Howick Leisure Centre",
+    "lat": -36.8998,
+    "lon": 174.9157,
+    "address": "Pakuranga Road, Howick West, Auckland",
+    "phone": "",
+    "website": "",
+    "description": "Multi-sport leisure centre (basketball, badminton) available for casual hire.",
+    "city": "Auckland",
+    "area": "East"
+  },
+  {
+    "id": "badminton-wellington-centre",
+    "name": "Badminton Wellington Centre",
+    "lat": -41.3077,
+    "lon": 174.7922,
+    "address": "1 Ruahine Street, Hataitai, Wellington 6021",
+    "phone": "04 386 1689",
+    "website": "https://www.badminton.net.nz/",
+    "description": "Wellington region's main badminton centre. Court hire and club sessions - see website for current hours.",
+    "city": "Wellington",
+    "area": "Hataitai"
+  },
+  {
+    "id": "wellington-north-badminton",
+    "name": "Wellington North Badminton",
+    "lat": -41.1788,
+    "lon": 174.8270,
+    "address": "Taylor Park, 24 Tawa Street, Tawa, Wellington 5028",
+    "phone": "04 232 4774",
+    "website": "https://www.wnba.org.nz/",
+    "description": "Hosts several affiliated clubs and badminton sessions through the week.",
+    "city": "Wellington",
+    "area": "Tawa"
+  },
+  {
+    "id": "badminton-hutt-valley",
+    "name": "Badminton Hutt Valley",
+    "lat": -41.2010,
+    "lon": 174.9480,
+    "address": "25 Vogel Street, Naenae, Lower Hutt 5011",
+    "phone": "",
+    "website": "https://bhv.org.nz/",
+    "description": "Home hall for several affiliated clubs (Hutt, Waterloo, Naenae Avalon), plus midweek badminton sessions.",
+    "city": "Lower Hutt",
+    "area": "Naenae"
+  },
+  {
+    "id": "manawatu-badminton-arena",
+    "name": "Central Energy Trust Arena (Manawatu Badminton)",
+    "lat": -40.3560,
+    "lon": 175.6006,
+    "address": "61 Pascal Street, Takaro, Palmerston North 4410",
+    "phone": "",
+    "website": "https://www.manawatubadminton.org.nz/",
+    "description": "11 courts. Home venue of Palmerston North Badminton Club (Tuesdays 7:30-9:30pm, Mar-Nov) and the Manawatu Badminton Association's Thursday league.",
+    "city": "Palmerston North",
+    "area": "Takaro"
+  },
+  {
+    "id": "monrad-badminton-pinins",
+    "name": "Monrad Badminton Club (PININS Gym)",
+    "lat": -40.3629,
+    "lon": 175.6100,
+    "address": "31 South Street, West End, Palmerston North 4410",
+    "phone": "",
+    "website": "https://thecommunity.co.nz/clubs/monrad-badminton-club/",
+    "description": "Club plays Mondays 7:00-9:30pm, March-September. Free racquets supplied on site.",
+    "city": "Palmerston North",
+    "area": "West End"
+  },
+  {
+    "id": "meeanee-indoor-sports",
+    "name": "Meeanee Indoor Sports Centre",
+    "lat": -39.5442,
+    "lon": 176.8915,
+    "address": "4 Gavin Black Street, Meeanee, Napier 4112",
+    "phone": "",
+    "website": "https://www.badmintonhb.co.nz/",
+    "description": "4 badminton courts. Home venue of the Meeanee Badminton Club, part of Badminton Hawke's Bay.",
+    "city": "Napier",
+    "area": "Meeanee"
+  },
+  {
+    "id": "hastings-sports-centre",
+    "name": "Hastings Sports Centre",
+    "lat": -39.6458,
+    "lon": 176.8382,
+    "address": "503 Railway Road, Hastings 4122",
+    "phone": "+64 6 878 0051",
+    "website": "https://www.badmintonhb.co.nz/Facilities-1/hastings-sports-centre",
+    "description": "Council-run indoor recreation facility, home to the Hastings Badminton Club and used for sporting competitions and tournaments.",
+    "city": "Hastings",
+    "area": ""
+  },
+  {
+    "id": "star-gymnasium-new-plymouth",
+    "name": "Star Gymnasium",
+    "lat": -39.0705,
+    "lon": 174.0630,
+    "address": "39 Tukapa Street, Westown, New Plymouth 4310",
+    "phone": "",
+    "website": "https://www.sporty.co.nz/taranakibadminton",
+    "description": "Council-owned gymnasium, home to Taranaki Badminton Association's Central and Spotswood United clubs. Central plays Tuesdays from 7:30pm (Feb-Dec); Spotswood United runs juniors 6:00-7:30pm then adults from 7:30pm.",
+    "city": "New Plymouth",
+    "area": "Westown"
+  },
+  {
+    "id": "badminton-southland-surrey-park",
+    "name": "Badminton Southland (Surrey Park Badminton Hall)",
+    "lat": -46.4054,
+    "lon": 168.3801,
+    "address": "Surrey Park Road, Surrey Park, Invercargill 9810",
+    "phone": "03 217 9460",
+    "website": "https://www.sporty.co.nz/badmintonsouthland",
+    "description": "Purpose-built 10-court badminton stadium with a sprung wooden floor, next to Stadium Southland. Home to SMASH Badminton Club and All Saints Badminton Club.",
+    "city": "Invercargill",
+    "area": "Surrey Park"
+  },
+  {
+    "id": "waikato-badminton",
+    "name": "Waikato Badminton",
+    "lat": -37.7872,
+    "lon": 175.3053,
+    "address": "60 Old Farm Road, Peachgrove, Hamilton East, Hamilton 3216",
+    "phone": "",
+    "website": "",
+    "description": "Regional badminton association venue. Details sourced from OpenStreetMap - please verify club nights before visiting.",
+    "city": "Hamilton",
+    "area": "Hamilton East"
+  },
+  {
+    "id": "haumaru-sport-recreation-tauranga",
+    "name": "Haumaru Sport and Recreation Centre",
+    "lat": -37.6961,
+    "lon": 176.1601,
+    "address": "483 Cameron Road, Tauranga 3110",
+    "phone": "",
+    "website": "",
+    "description": "Multi-sport recreation centre (basketball, volleyball, pickleball, badminton, tennis) that opened in Tauranga.",
+    "city": "Tauranga",
+    "area": ""
+  },
+  {
+    "id": "aquinas-action-centre-tauranga",
+    "name": "Aquinas Action Centre",
+    "lat": -37.7531,
+    "lon": 176.1221,
+    "address": "Goodwin Crescent, Pyes Pa, Tauranga 3171",
+    "phone": "",
+    "website": "",
+    "description": "Multi-sport centre (basketball, volleyball, netball, badminton).",
+    "city": "Tauranga",
+    "area": "Pyes Pa"
+  },
+  {
+    "id": "rotorua-badminton-hall",
+    "name": "Rotorua Badminton Hall",
+    "lat": -38.1361,
+    "lon": 176.2413,
+    "address": "Kuirau, Rotorua Central, Rotorua 3010",
+    "phone": "",
+    "website": "",
+    "description": "Regional badminton hall. Details sourced from OpenStreetMap - please verify club nights before visiting.",
+    "city": "Rotorua",
+    "area": ""
+  },
+  {
+    "id": "nelson-badminton-association",
+    "name": "Nelson Badminton Association",
+    "lat": -41.3378,
+    "lon": 173.1785,
+    "address": "20B Gladstone Road, Richmond, Nelson 7020",
+    "phone": "",
+    "website": "https://nelsonbadminton.nz/",
+    "description": "Home venue of the Nelson Badminton Association.",
+    "city": "Nelson",
+    "area": "Richmond"
+  },
+  {
+    "id": "zhu-badminton-centre-chch",
+    "name": "Zhu Badminton Centre",
+    "lat": -43.5573,
+    "lon": 172.5637,
+    "address": "98 Aidanfield Drive, Wigram, Christchurch 8025",
+    "phone": "",
+    "website": "",
+    "description": "Dedicated badminton centre in Wigram.",
+    "city": "Christchurch",
+    "area": "Wigram"
+  },
+  {
+    "id": "badminton-hall-linwood-chch",
+    "name": "Badminton Hall (Pages Road, Linwood)",
+    "lat": -43.5216,
+    "lon": 172.6956,
+    "address": "170 Pages Road, Linwood, Christchurch 8061",
+    "phone": "",
+    "website": "",
+    "description": "Listed on OpenStreetMap as a badminton hall. Not independently verified beyond location - please check before visiting.",
+    "city": "Christchurch",
+    "area": "Linwood"
+  },
+  {
+    "id": "selwyn-sports-centre",
+    "name": "Selwyn Sports Centre",
+    "lat": -43.6077,
+    "lon": 172.3871,
+    "address": "Broadlands Drive, Rolleston, Selwyn District 7643",
+    "phone": "",
+    "website": "",
+    "description": "Multi-sport fee-based centre (netball, volleyball, tennis, basketball, badminton, futsal, floorball, fitness).",
+    "city": "Christchurch",
+    "area": "Rolleston"
+  },
+  {
+    "id": "mosgiel-stadium",
+    "name": "Mosgiel Stadium",
+    "lat": -45.8700,
+    "lon": 170.3480,
+    "address": "Reid Avenue, Mosgiel, Dunedin 9024",
+    "phone": "",
+    "website": "",
+    "description": "Multi-purpose stadium hosting badminton, near Dunedin.",
+    "city": "Dunedin",
+    "area": "Mosgiel"
+  },
+  {
+    "id": "northland-badminton-centre",
+    "name": "Northland Badminton Centre",
+    "lat": -35.7316,
+    "lon": 174.3212,
+    "address": "41 Porowini Avenue, Morningside, Whangarei 0101",
+    "phone": "",
+    "website": "",
+    "description": "Regional badminton centre serving Whangarei and Northland.",
+    "city": "Whangarei",
+    "area": "Morningside"
   }
 ]
